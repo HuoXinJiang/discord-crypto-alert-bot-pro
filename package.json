@@ -1,0 +1,46 @@
+{
+  "name": "discord-crypto-alert-bot-pro",
+  "version": "1.0.0-pro",
+  "description": "Professional Discord bot for cryptocurrency price alerts with SQLite storage, caching, and 30-day support",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node tests/test.js",
+    "setup": "node scripts/setup.js",
+    "backup": "node scripts/backup.js"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "crypto",
+    "bitcoin",
+    "ethereum",
+    "price-alert",
+    "trading",
+    "coinmarketcap",
+    "coingecko"
+  ],
+  "author": "OpenClaw AI Assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/discord-crypto-alert-bot-pro"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "sqlite3": "^5.1.6",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/discord-crypto-alert-bot-pro/issues"
+  },
+  "homepage": "https://github.com/yourusername/discord-crypto-alert-bot-pro#readme"
+}

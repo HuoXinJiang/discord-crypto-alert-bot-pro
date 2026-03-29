@@ -1,0 +1,27 @@
+{
+  "name": "crypto-price-alert-bot",
+  "version": "1.0.0",
+  "description": "A Discord bot that monitors cryptocurrency prices and sends alerts when thresholds are met",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "cryptocurrency",
+    "price",
+    "alert",
+    "coingecko"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.15.3",
+    "axios": "^1.6.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

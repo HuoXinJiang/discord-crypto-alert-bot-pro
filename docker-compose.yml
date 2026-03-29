@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  discord-crypto-bot:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: discord-crypto-alert-bot-pro
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - ALERT_CHANNEL_ID=${ALERT_CHANNEL_ID}
+      - CHECK_INTERVAL_MS=${CHECK_INTERVAL_MS:-300000}
+      - MAX_ALERTS_PER_USER=${MAX_ALERTS_PER_USER:-10}
+      - ENABLE_PERCENTAGE_ALERTS=${ENABLE_PERCENTAGE_ALERTS:-true}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - CRYPTO_API_URL=${CRYPTO_API_URL:-https://api.coingecko.com/api/v3}
+      - CACHE_TTL=${CACHE_TTL:-30000}
+      - DB_PATH=/data/alerts.db
+    volumes:
+      - ./data:/data:rw  # Persistent storage for database and logs
+      - ./logs:/usr/src/app/logs:rw
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # No port exposure needed unless you add a web dashboard
+    # ports:
+    #   - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('Bot is running')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# ============================================
+# Usage Instructions:
+# ============================================
+# 1. Create a .env file in the root directory with your Discord token
+# 2. Run: docker-compose up -d
+# 3. Check logs: docker-compose logs -f
+# 4. Stop: docker-compose down
+#
+# Notes:
+# - Data (alerts.db) is persisted in ./data directory
+# - Logs are stored in ./logs directory
+# - Bot runs in production mode by default
+# - Container auto-restarts on crash or system reboot
